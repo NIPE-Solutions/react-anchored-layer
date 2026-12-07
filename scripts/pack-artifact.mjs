@@ -73,7 +73,7 @@ export function validatePackDescriptor(descriptors) {
   const descriptor = descriptors[0]
   if (
     descriptor?.name !== releaseName ||
-    descriptor?.version !== '1.0.0' ||
+    descriptor?.version !== '1.0.1' ||
     descriptor?.filename !== releaseTarball
   )
     throw new Error('npm pack identity, version or filename mismatch')
@@ -140,7 +140,7 @@ export function prepareArtifact({
     inspectArchive(tarball, run)
     const metadata = {
       name: releaseName,
-      version: '1.0.0',
+      version: '1.0.1',
       tarball: releaseTarball,
       sourceSha,
       integrity,
@@ -204,7 +204,7 @@ export function verifyRetainedArtifact({
     throw new Error('Retained artifact source SHA mismatch')
   if (
     metadata.name !== releaseName ||
-    metadata.version !== '1.0.0' ||
+    metadata.version !== '1.0.1' ||
     metadata.tarball !== releaseTarball ||
     metadata.tag !== 'latest' ||
     metadata.access !== 'public' ||

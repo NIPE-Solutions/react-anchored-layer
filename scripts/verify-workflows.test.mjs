@@ -6,6 +6,14 @@ import { validateReleaseWorkflow } from './verify-workflows.mjs'
 test('CI and browser workflows enforce the quality gates', async () => {
   const ci = await readFile('.github/workflows/ci.yml', 'utf8')
   const browser = await readFile('.github/workflows/browser.yml', 'utf8')
+  const runner = "runs-on: ${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}"
+  assert.equal(ci.split(runner).length - 1, 2)
+  assert.ok(browser.includes(runner))
+  assert.match(ci, /node: \[24, 26\]/)
+  assert.match(ci, /node-version: \$\{\{ matrix\.node \}\}/)
+  assert.match(ci, /check:\s+needs: quality\s+if: always\(\)/)
+  assert.match(ci, /MATRIX_RESULT: \$\{\{ needs\.quality\.result \}\}/)
+  assert.match(ci, /run: test "\$MATRIX_RESULT" = success/)
   assert.match(ci, /npm ci/)
   assert.match(ci, /npm run check/)
   for (const engine of ['chromium', 'firefox', 'webkit'])
@@ -24,7 +32,7 @@ test('release workflow allows staging only from current main through full gates'
 test('workflow requires consumer checks on the exact retained tarball before upload', async () => {
   const source = await readFile('.github/workflows/release.yml', 'utf8')
   const withoutSmoke = source.replace(
-    '      - run: ANCHORED_LAYER_PACKAGE_TARBALL=./artifacts/nipe-solutions-react-anchored-layer-1.0.0.tgz npm run test:package\n',
+    '      - run: ANCHORED_LAYER_PACKAGE_TARBALL=./artifacts/nipe-solutions-react-anchored-layer-1.0.1.tgz npm run test:package\n',
     '',
   )
   assert.ok(validateReleaseWorkflow(withoutSmoke).length > 0)
@@ -93,7 +101,7 @@ test('workflow contract rejects weakened staging policy and unsafe executable ad
     [
       'wrong stage artifact',
       source.replace(
-        './artifacts/nipe-solutions-react-anchored-layer-1.0.0.tgz',
+        './artifacts/nipe-solutions-react-anchored-layer-1.0.1.tgz',
         '.',
       ),
     ],

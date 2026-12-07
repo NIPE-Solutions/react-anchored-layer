@@ -45,7 +45,7 @@ export function App() {
       <main id="content">
         <section className="hero" id="top">
           <div className="hero-copy">
-            <p className="status-line">1.0.0 stable · React 18.3 and 19</p>
+            <p className="status-line">1.0.1 stable · React 18.3 and 19</p>
             <h1>Floating content that stays attached.</h1>
             <p className="lede">
               A small React primitive for rendering content through a portal
@@ -129,8 +129,8 @@ export function App() {
                 project-level defaults around that positioning engine.
               </p>
               <p>
-                Version 1.0.0 is stable. Use React and React DOM 18.3 or 19 with
-                Node 24.
+                Version 1.0.1 is stable. Use React and React DOM 18.3 or 19 with
+                Node 24 or 26.
               </p>
             </Section>
             <Section

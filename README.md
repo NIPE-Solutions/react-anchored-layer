@@ -33,8 +33,8 @@ full middleware API.
 npm install --save-exact @nipe-solutions/react-anchored-layer
 ```
 
-Stable version: **1.0.0**. React 18.3 or 19 and the matching React DOM version
-are peer dependencies. The package requires Node.js 24 for installation and
+Stable version: **1.0.1**. React 18.3 or 19 and the matching React DOM version
+are peer dependencies. The package requires Node.js 24 or 26 for installation and
 repository development.
 
 ## Show a note beside a button
@@ -138,7 +138,7 @@ or global stacking coordinator.
 
 ## Development
 
-Use Node 24 and npm 11.
+Use Node 24 or 26 and npm 11.
 
 ```sh
 npm ci

@@ -4,8 +4,8 @@ import { pathToFileURL } from 'node:url'
 
 export function validateRelease(version, tag) {
   const issues = []
-  if (version !== '1.0.0') {
-    issues.push('This release requires exactly stable version 1.0.0')
+  if (version !== '1.0.1') {
+    issues.push('This release requires exactly stable version 1.0.1')
   }
   if (tag !== undefined && tag !== `v${version}`) {
     issues.push(`Tag ${tag} does not match package version ${version}`)
@@ -14,7 +14,7 @@ export function validateRelease(version, tag) {
 }
 
 export const releaseName = '@nipe-solutions/react-anchored-layer'
-export const releaseTarball = 'nipe-solutions-react-anchored-layer-1.0.0.tgz'
+export const releaseTarball = 'nipe-solutions-react-anchored-layer-1.0.1.tgz'
 
 export function validateReleaseMetadata(metadata, tag) {
   const issues = validateRelease(metadata.version, tag)
@@ -36,7 +36,7 @@ export function npmEnvironment() {
 }
 
 export function ensureVersionIsUnpublished(name, version, run = spawnSync) {
-  if (name !== releaseName || version !== '1.0.0')
+  if (name !== releaseName || version !== '1.0.1')
     throw new Error('Unexpected registry package identity or version')
   const result = run(
     'npm',
@@ -130,7 +130,7 @@ export function parseArguments(args) {
     else if (argument === '--ensure-unpublished')
       options.ensureUnpublished = true
     else if (argument === '--verify-current-main') options.currentMain = true
-    else if (key === '--tag' && /^--tag=v1\.0\.0$/.test(argument))
+    else if (key === '--tag' && /^--tag=v1\.0\.1$/.test(argument))
       options.tag = argument.slice(6)
     else throw new Error('Invalid release arguments or tag')
   }
