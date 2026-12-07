@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.1 — 2026-12-07
+
+- Support Node.js 26 alongside Node.js 24 and run the quality checks on both versions.
+
 ## 1.0.0 — 2026-09-30
 
 - Promote the existing anchored positioning API to a stable release with React

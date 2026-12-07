@@ -15,7 +15,7 @@ import * as artifact from './pack-artifact.mjs'
 const sha = 'a'.repeat(40)
 const metadata = {
   name: '@nipe-solutions/react-anchored-layer',
-  version: '1.0.0',
+  version: '1.0.1',
   publishConfig: { access: 'public', provenance: true, tag: 'latest' },
   files: ['dist', 'CHANGELOG.md', 'LICENSE'],
 }
@@ -48,7 +48,7 @@ test('packs and rechecks the same retained bytes with exact source identity', ()
     const release = artifact.prepareArtifact({ root, sourceSha: sha })
     assert.equal(
       release.tarball,
-      'nipe-solutions-react-anchored-layer-1.0.0.tgz',
+      'nipe-solutions-react-anchored-layer-1.0.1.tgz',
     )
     assert.equal(release.sourceSha, sha)
     assert.equal(release.tag, 'latest')
@@ -61,7 +61,7 @@ test('packs and rechecks the same retained bytes with exact source identity', ()
         join(root, 'artifacts', `${release.tarball}.sha512`),
         'utf8',
       ),
-      /^[a-f0-9]{128} {2}nipe-solutions-react-anchored-layer-1\.0\.0\.tgz\n$/,
+      /^[a-f0-9]{128} {2}nipe-solutions-react-anchored-layer-1\.0\.1\.tgz\n$/,
     )
     assert.throws(
       () => artifact.prepareArtifact({ root, sourceSha: sha }),
@@ -120,8 +120,8 @@ test('packing rejects unexpected package files and refuses unsafe source SHA', (
 test('pack descriptor validation rejects wrong identity and malformed integrity', () => {
   const descriptor = {
     name: metadata.name,
-    version: '1.0.0',
-    filename: 'nipe-solutions-react-anchored-layer-1.0.0.tgz',
+    version: '1.0.1',
+    filename: 'nipe-solutions-react-anchored-layer-1.0.1.tgz',
     integrity: 'sha512-' + Buffer.alloc(64).toString('base64'),
     files: [
       'CHANGELOG.md',
@@ -139,7 +139,7 @@ test('pack descriptor validation rejects wrong identity and malformed integrity'
   assert.doesNotThrow(() => artifact.validatePackDescriptor([descriptor]))
   for (const patch of [
     { name: '@other/package' },
-    { version: '1.0.1' },
+    { version: '1.0.2' },
     { filename: '../escape.tgz' },
     { integrity: 'sha512-YWJjZA==' },
     { files: [...descriptor.files, descriptor.files[0]] },

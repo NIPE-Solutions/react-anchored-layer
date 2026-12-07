@@ -6,16 +6,16 @@ const name = '@nipe-solutions/react-anchored-layer'
 const sha = 'a'.repeat(40)
 const metadata = {
   name,
-  version: '1.0.0',
+  version: '1.0.1',
   publishConfig: { access: 'public', provenance: true, tag: 'latest' },
 }
 
 test('accepts exactly the stable version and matching optional tag', () => {
-  assert.deepEqual(release.validateRelease('1.0.0', 'v1.0.0'), [])
-  assert.deepEqual(release.validateRelease('1.0.0'), [])
-  for (const version of ['0.1.0-alpha.0', '1.0.1', '01.0.0', '1.0.0+build'])
+  assert.deepEqual(release.validateRelease('1.0.1', 'v1.0.1'), [])
+  assert.deepEqual(release.validateRelease('1.0.1'), [])
+  for (const version of ['0.1.0-alpha.0', '1.0.2', '01.0.1', '1.0.1+build'])
     assert.ok(release.validateRelease(version).length > 0)
-  assert.ok(release.validateRelease('1.0.0', 'v1.0.1').length > 0)
+  assert.ok(release.validateRelease('1.0.1', 'v1.0.2').length > 0)
 })
 
 test('publication policy rejects wrong identity and unsafe configuration', () => {
@@ -39,13 +39,13 @@ test('registry guard accepts only a structured version E404', () => {
     stderr: 'npm error code E404',
   }
   assert.doesNotThrow(() =>
-    release.ensureVersionIsUnpublished(name, '1.0.0', () => absent),
+    release.ensureVersionIsUnpublished(name, '1.0.1', () => absent),
   )
   assert.throws(
     () =>
-      release.ensureVersionIsUnpublished(name, '1.0.0', () => ({
+      release.ensureVersionIsUnpublished(name, '1.0.1', () => ({
         status: 0,
-        stdout: '"1.0.0"',
+        stdout: '"1.0.1"',
         stderr: '',
       })),
     /already exists/,
@@ -62,7 +62,7 @@ test('registry guard accepts only a structured version E404', () => {
     },
   ])
     assert.throws(
-      () => release.ensureVersionIsUnpublished(name, '1.0.0', () => result),
+      () => release.ensureVersionIsUnpublished(name, '1.0.1', () => result),
       /Could not verify/,
     )
 })
@@ -70,12 +70,12 @@ test('registry guard accepts only a structured version E404', () => {
 test('registry lookup pins the public registry and ignores user npm configuration', () => {
   release.ensureVersionIsUnpublished(
     name,
-    '1.0.0',
+    '1.0.1',
     (command, args, options) => {
       assert.equal(command, 'npm')
       assert.deepEqual(args, [
         'view',
-        `${name}@1.0.0`,
+        `${name}@1.0.1`,
         'version',
         '--json',
         '--registry=https://registry.npmjs.org',
@@ -168,10 +168,11 @@ test('release arguments reject accidental publishing and ambiguous forms', () =>
     release.parseArguments(['--ensure-unpublished']).ensureUnpublished,
     true,
   )
+  assert.equal(release.parseArguments(['--tag=v1.0.1']).tag, 'v1.0.1')
   for (const args of [
     ['--publish'],
     ['--tag='],
-    ['--tag=v1.0.0', '--tag=v1.0.1'],
+    ['--tag=v1.0.1', '--tag=v1.0.2'],
     ['--verify-current-main', '--dry-run'],
   ])
     assert.throws(() => release.parseArguments(args), /arguments|tag/)

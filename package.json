@@ -1,6 +1,6 @@
 {
   "name": "@nipe-solutions/react-anchored-layer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Anchored floating layers for React.",
   "homepage": "https://react-anchored-layer.nipesolutions.com",
   "repository": {
@@ -33,7 +33,7 @@
     "./package.json": "./package.json"
   },
   "engines": {
-    "node": ">=24 <25"
+    "node": "24.x || 26.x"
   },
   "packageManager": "npm@11.19.0",
   "publishConfig": {
